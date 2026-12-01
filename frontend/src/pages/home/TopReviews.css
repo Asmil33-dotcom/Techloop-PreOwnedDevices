@@ -1,0 +1,237 @@
+/* ══════════════════════════════════════════
+   TOP REVIEWS — premium redesign
+══════════════════════════════════════════ */
+
+.tr-section {
+    padding: 72px 8% 80px;
+    background:
+        radial-gradient(circle at 10% 90%, rgba(112,71,235,0.07) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(224,95,181,0.07) 0%, transparent 40%),
+        linear-gradient(160deg, #f8f6ff 0%, #fff 50%, #f3f0ff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle dot-grid watermark */
+.tr-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, #c4b5fd 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+/* ── Header ── */
+.tr-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.tr-header-left { flex: 1; }
+
+.tr-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #7047eb;
+    margin-bottom: 10px;
+}
+
+.tr-header-left h2 {
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 800;
+    color: #12103a;
+    margin: 0 0 8px;
+    line-height: 1.25;
+}
+
+.tr-sub {
+    font-size: 15px;
+    color: #888;
+    margin: 0;
+}
+
+.tr-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.tr-rating-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e3ddf7;
+    box-shadow: 0 4px 18px rgba(112,71,235,0.10);
+}
+
+.tr-stars {
+    color: #f0a500;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.tr-rating-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: #12103a;
+}
+
+.tr-rating-label {
+    font-size: 13px;
+    color: #888;
+}
+
+.tr-view-all {
+    font-size: 14px;
+    font-weight: 700;
+    color: #7047eb;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 2px solid #d8d0fc;
+    background: #fff;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    white-space: nowrap;
+}
+.tr-view-all:hover {
+    background: #7047eb;
+    color: #fff;
+    border-color: #7047eb;
+    transform: translateY(-2px);
+}
+
+/* ── Grid ── */
+.tr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Card ── */
+.tr-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 36px 28px 28px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #ece8fb;
+    box-shadow: 0 6px 28px rgba(80,40,180,0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.tr-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(80,40,180,0.15);
+}
+
+/* Accent top-border on hover */
+.tr-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #7047eb, #c084fc);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    border-radius: 24px 24px 0 0;
+}
+.tr-card:hover::before { transform: scaleX(1); }
+
+/* Big decorative quote */
+.tr-quote-mark {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 90px;
+    line-height: 1;
+    color: #ede9ff;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Stars */
+.tr-card-stars {
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: #f0a500;
+    margin-bottom: 16px;
+}
+
+/* Comment */
+.tr-comment {
+    flex: 1;
+    font-size: 15px;
+    color: #444;
+    line-height: 1.72;
+    margin: 0 0 24px;
+    overflow-wrap: anywhere;
+    position: relative;
+    z-index: 1;
+}
+
+/* Reviewer row */
+.tr-reviewer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid #f0ecff;
+    padding-top: 20px;
+}
+
+.tr-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.tr-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #12103a;
+    margin-bottom: 3px;
+}
+
+.tr-verified {
+    font-size: 12px;
+    color: #22b573;
+    font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .tr-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .tr-section { padding: 52px 6% 60px; }
+    .tr-header { flex-direction: column; align-items: flex-start; }
+    .tr-header-right { align-items: flex-start; }
+    .tr-grid { grid-template-columns: 1fr; }
+}

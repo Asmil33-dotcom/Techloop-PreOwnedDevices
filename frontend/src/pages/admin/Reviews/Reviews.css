@@ -1,0 +1,128 @@
+.admin-reviews {
+  padding: 1rem;
+}
+
+.rating-badge {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f0edff;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.rating-star {
+  display: inline-grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.comment-cell {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-delete-btn {
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.admin-delete-btn:hover {
+  background: #d9363e;
+}
+
+.admin-delete-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.admin-confirm-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(18, 14, 35, 0.55);
+}
+
+.admin-confirm-dialog {
+  width: min(100%, 440px);
+  padding: 1.5rem;
+  border: 1px solid #e7e1fb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(18, 14, 35, 0.24);
+}
+
+.admin-confirm-dialog h2 {
+  margin-bottom: 0.75rem;
+  color: #30215f;
+  font-size: 1.25rem;
+}
+
+.admin-confirm-dialog p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.admin-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.admin-confirm-cancel {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #d8cffd;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-confirm-cancel:hover:not(:disabled) {
+  background: #f0edff;
+}
+
+.admin-confirm-cancel:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-table th {
+  background: #fafafa;
+  font-weight: 600;
+  color: #333;
+}

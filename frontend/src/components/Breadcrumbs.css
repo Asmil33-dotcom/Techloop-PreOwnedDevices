@@ -1,0 +1,81 @@
+.breadcrumbs {
+    width: min(90%, var(--container-width));
+    margin: 10px auto 14px;
+    padding: 7px 14px;
+    border: 1px solid #eeebf4;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #fdfcff, #f7f5fd);
+    box-shadow: 0 1px 4px rgba(31, 22, 73, 0.05);
+    color: #777183;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.breadcrumbs li + li::before {
+    color: #c3bdcf;
+    content: "›";
+    font-size: 15px;
+    line-height: 1;
+}
+
+.breadcrumbs a {
+    color: #7047eb;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease, text-decoration 0.15s ease;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.breadcrumbs [aria-current="page"] {
+    color: #302943;
+    font-weight: 700;
+}
+
+/* Truncate very long last crumb on small screens */
+.breadcrumbs li:last-child span[aria-current] {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-main > .breadcrumbs {
+    width: 100%;
+    margin: 0 0 24px;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .breadcrumbs {
+        width: calc(100% - 32px);
+        margin-top: 6px;
+        margin-bottom: 10px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .breadcrumbs li:last-child span[aria-current] {
+        max-width: 140px;
+    }
+}

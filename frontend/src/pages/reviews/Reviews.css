@@ -1,0 +1,197 @@
+.store-reviews-section {
+  margin-top: 4rem;
+  padding: 3rem 2rem;
+  border-top: 1px solid #eee;
+  background: #f9f9f9;
+}
+
+.store-reviews-section > h1,
+.store-reviews-section > p {
+  text-align: center;
+}
+
+.store-reviews-section > h1 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #333;
+}
+
+.store-reviews-section > p {
+  color: #666;
+  margin-bottom: 3rem;
+}
+
+.store-reviews-section .reviews-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.store-reviews-section .reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.store-reviews-section .review-item {
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.store-reviews-section .review-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.store-reviews-section .review-user {
+  font-weight: 600;
+  color: #333;
+}
+
+.store-reviews-section .review-stars,
+.store-reviews-section .star-rating-input button.active {
+  color: yellow;
+}
+
+.store-reviews-section .review-stars {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.store-reviews-section .review-star {
+  display: inline-grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 5px;
+  background: #f0edff;
+}
+
+.store-reviews-section .review-date {
+  margin-bottom: 1rem;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.store-reviews-section .review-text {
+  color: #555;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.store-reviews-section .no-reviews {
+  color: #777;
+  font-style: italic;
+}
+
+.store-reviews-section .review-form-container {
+  height: fit-content;
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+}
+
+.store-reviews-section .review-form-container h3 {
+  margin-bottom: 1.5rem;
+}
+
+.store-reviews-section .review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.store-reviews-section .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.store-reviews-section .form-group label {
+  color: #444;
+  font-weight: 500;
+}
+
+.store-reviews-section .star-rating-input {
+  display: flex;
+  width: fit-content;
+  gap: 0.5rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f0edff;
+  font-size: 1.5rem;
+}
+
+.store-reviews-section .star-rating-input button {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid yellow;
+  border-radius: 6px;
+  background: #fff;
+  color: #aaa;
+  cursor: pointer;
+  font: inherit;
+}
+
+.store-reviews-section .star-rating-input button.active {
+  background: #f0edff;
+}
+
+.store-reviews-section .star-rating-input button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.store-reviews-section .form-group textarea {
+  min-height: 120px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.store-reviews-section .submit-review-btn {
+  padding: 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #333;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.store-reviews-section .submit-review-btn:hover {
+  background: #000;
+}
+
+.store-reviews-section .submit-review-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
+  .store-reviews-section .reviews-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .store-reviews-section {
+    padding: 3rem 1rem;
+  }
+
+  .store-reviews-section .review-form-container {
+    padding: 1.5rem;
+  }
+}

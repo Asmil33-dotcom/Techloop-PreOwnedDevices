@@ -1,0 +1,313 @@
+.combo-offer-details-page {
+    width: min(100% - 32px, 1120px);
+    margin: 44px auto 72px;
+}
+
+.combo-offer-back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.combo-offer-details-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(26px, 5vw, 64px);
+    padding: clamp(20px, 4vw, 40px);
+    border: 1px solid #e7e1fb;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 12px 34px rgba(31, 22, 73, .06);
+}
+
+.combo-offer-details-image {
+    position: relative;
+    display: grid;
+    min-height: 380px;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #f4f2fb, #fbfbfd);
+}
+
+.combo-offer-gallery {
+    min-width: 0;
+}
+
+.combo-offer-main-image {
+    display: block;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.combo-offer-main-image img {
+    width: 100%;
+    height: 100%;
+    padding: 26px;
+    object-fit: contain;
+    transition: transform 260ms ease;
+}
+
+.combo-offer-main-image:hover img {
+    transform: scale(1.12);
+}
+
+.combo-offer-thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.combo-offer-thumbnails button {
+    flex: 0 0 70px;
+    height: 70px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: #f7f6fa;
+}
+
+.combo-offer-thumbnails button.active {
+    border-color: var(--primary);
+}
+
+.combo-offer-thumbnails img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.combo-offer-details-image img {
+    width: 100%;
+    height: 400px;
+    padding: 26px;
+    object-fit: contain;
+}
+
+.combo-offer-details-image span {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 11px;
+    border-radius: 99px;
+    background: #5e37d2;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.combo-offer-details-content h1 {
+    margin-bottom: 14px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+}
+
+.combo-offer-details-kicker {
+    margin-bottom: 8px;
+    color: #7047eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.combo-offer-details-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.combo-offer-details-prices strong {
+    color: var(--primary);
+    font-size: 30px;
+}
+
+.combo-offer-details-prices del {
+    color: #888;
+    font-size: 16px;
+}
+
+.combo-offer-savings {
+    margin-top: 8px;
+    color: #18733b;
+    font-weight: 700;
+}
+
+.combo-offer-description {
+    padding: 22px 0;
+    margin-top: 22px;
+    border-top: 1px solid #ebe8f1;
+}
+
+.combo-offer-description h2 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.combo-offer-description p {
+    color: #666;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.combo-offer-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.combo-offer-details-actions button {
+    min-height: 48px;
+    padding: 13px 22px;
+    border: 1px solid #cfc4ff;
+    border-radius: 10px;
+    background: #f0edff;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.combo-offer-details-actions .combo-offer-buy-button {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+.combo-offer-details-actions button:hover:not(:disabled) {
+    filter: brightness(.96);
+}
+
+.combo-offer-details-actions button:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.combo-offer-details-error {
+    margin-bottom: 12px;
+    color: #b42318;
+}
+
+.combo-offer-zoom-backdrop {
+    position: fixed;
+    z-index: 2200;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(18, 15, 31, 0.82);
+    backdrop-filter: blur(6px);
+}
+
+.combo-offer-zoom-dialog {
+    display: grid;
+    width: min(1100px, 100%);
+    height: min(88vh, 850px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.combo-offer-zoom-dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #ebe8f1;
+}
+
+.combo-offer-zoom-dialog header p {
+    margin: 0;
+    font-weight: 700;
+}
+
+.combo-offer-zoom-dialog header button,
+.combo-offer-zoom-controls button {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #f3f1f8;
+    color: #433c56;
+    font-size: 23px;
+}
+
+.combo-offer-zoom-stage {
+    overflow: auto;
+    padding: 18px;
+    background: #f7f6fb;
+}
+
+.combo-offer-zoom-stage img {
+    display: block;
+    max-width: none;
+    height: auto;
+    margin: 0 auto;
+}
+
+.combo-offer-zoom-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px;
+    border-top: 1px solid #ebe8f1;
+}
+
+@media (max-width: 768px) {
+    .combo-offer-details-page {
+        margin-top: 26px;
+    }
+
+    .combo-offer-details-card {
+        grid-template-columns: 1fr;
+    }
+
+    .combo-offer-details-image,
+    .combo-offer-details-image img {
+        min-height: 270px;
+        height: 290px;
+    }
+}
+
+@media (max-width: 480px) {
+    .combo-offer-details-page {
+        width: min(100% - 24px, 1120px);
+        margin-bottom: 44px;
+    }
+
+    .combo-offer-details-card {
+        gap: 22px;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .combo-offer-details-image,
+    .combo-offer-details-image img {
+        min-height: 220px;
+        height: 240px;
+    }
+
+    .combo-offer-details-image img {
+        padding: 16px;
+    }
+
+    .combo-offer-main-image {
+        height: 240px;
+    }
+
+    .combo-offer-details-actions {
+        flex-direction: column;
+    }
+
+    .combo-offer-details-actions button {
+        width: 100%;
+    }
+}

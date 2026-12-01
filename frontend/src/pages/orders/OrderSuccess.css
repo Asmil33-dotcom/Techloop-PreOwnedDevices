@@ -1,0 +1,19 @@
+.order-success {
+    max-width: 500px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.success-icon {
+    font-size: 60px;
+    color: #16743b;
+    margin-bottom: 20px;
+}
+.order-success h1 { margin-bottom: 15px; }
+.order-success p { color: #666; margin-bottom: 30px; }
+.success-actions { display: flex; flex-direction: column; gap: 12px; }
+.primary-button { padding: 12px 20px; background: #5b3fd3; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.secondary-button { padding: 12px 20px; background: #f0edff; color: #5b3fd3; border-radius: 8px; text-decoration: none; font-weight: 700; }

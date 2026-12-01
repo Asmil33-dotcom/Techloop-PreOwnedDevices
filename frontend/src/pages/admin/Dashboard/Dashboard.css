@@ -1,0 +1,404 @@
+/* Modern Admin Dashboard Sales Overview Styles */
+
+/* KPI Metric Cards */
+.admin-sales-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.sales-kpi-card {
+  padding: 16px 18px;
+  border: 1px solid #e7e4ee;
+  border-radius: 12px;
+  background: #fbfafc;
+  cursor: pointer;
+  transition: all 0.18s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sales-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: #d1c9ea;
+  box-shadow: 0 4px 12px rgba(91, 63, 211, 0.08);
+}
+
+.sales-kpi-card.is-active-period {
+  background: #ffffff;
+  border-color: var(--primary, #5b3fd3);
+  box-shadow: 0 0 0 1px var(--primary, #5b3fd3), 0 4px 16px rgba(91, 63, 211, 0.12);
+}
+
+.sales-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.18s ease;
+}
+
+.sales-kpi-card.is-active-period::before {
+  background: linear-gradient(90deg, #5b3fd3, #8b70f1);
+}
+
+.sales-kpi-card.sales-kpi-total {
+  cursor: default;
+  background: #fdfcff;
+}
+.sales-kpi-card.sales-kpi-total:hover {
+  transform: none;
+}
+
+.sales-kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sales-kpi-header span:first-child {
+  color: #635d75;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sales-kpi-badge {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #edeaf8;
+  color: var(--primary, #5b3fd3);
+}
+
+.sales-kpi-card.is-active-period .sales-kpi-badge {
+  background: var(--primary, #5b3fd3);
+  color: #ffffff;
+}
+
+.sales-kpi-badge.total-badge {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.sales-kpi-card strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1c182b;
+  letter-spacing: -0.02em;
+}
+
+.sales-kpi-card small {
+  display: block;
+  font-size: 12px;
+  color: #7d7790;
+  font-weight: 550;
+}
+
+/* Sales Controls Toolbar */
+.admin-sales-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0ecf6;
+}
+
+.admin-period-toggles {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f1eff7;
+  border: 1px solid #e3e0ed;
+}
+
+.admin-period-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #5d5671;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.admin-period-btn:hover:not(.active) {
+  color: #21193a;
+}
+
+.admin-period-btn.active {
+  background: #ffffff;
+  color: var(--primary, #5b3fd3);
+  box-shadow: 0 1px 4px rgba(33, 25, 58, 0.1);
+}
+
+.admin-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-filter-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5d5671;
+}
+
+.admin-filter-group select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #d9d4e7);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1c182b;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.admin-filter-group select:focus {
+  border-color: var(--primary, #5b3fd3);
+  box-shadow: 0 0 0 2px rgba(91, 63, 211, 0.2);
+}
+
+.admin-chart-type-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f6f5fb;
+  border: 1px solid #e7e4f0;
+}
+
+.chart-type-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #635d75;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  font-family: inherit;
+}
+
+.chart-type-btn.active {
+  background: #ffffff;
+  color: var(--primary, #5b3fd3);
+  box-shadow: 0 1px 3px rgba(33, 25, 58, 0.08);
+}
+
+/* Modern Graph Box */
+.modern-chart-box {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px 4px 16px;
+}
+
+.modern-chart-hover-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #f8f7fc;
+  border: 1px solid #edeaf4;
+  font-size: 13px;
+  color: #4a445b;
+}
+
+.modern-chart-hover-banner .banner-date {
+  font-weight: 750;
+  color: var(--primary, #5b3fd3);
+}
+
+.modern-chart-hover-banner .banner-rev {
+  font-weight: 800;
+  color: #171325;
+  font-size: 15px;
+}
+
+.modern-chart-hover-banner .banner-meta {
+  color: #777189;
+  font-size: 12px;
+}
+
+/* SVG Chart wrapper */
+.modern-chart-svg-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.modern-chart-svg {
+  width: 100%;
+  min-width: 640px;
+  height: 290px;
+  display: block;
+  overflow: visible;
+}
+
+/* Grid & Axes */
+.chart-grid-line {
+  stroke: #eeeaf3;
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.chart-axis-text {
+  fill: #857f98;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.chart-x-axis text {
+  fill: #615a75;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Area & Line styles */
+.chart-area-path {
+  transition: d 0.3s ease;
+}
+
+.chart-line-path {
+  filter: drop-shadow(0 3px 6px rgba(91, 63, 211, 0.25));
+  transition: d 0.3s ease;
+}
+
+/* Data point circles */
+.chart-point-circle {
+  transition: r 0.2s ease, stroke-width 0.2s ease;
+  cursor: pointer;
+}
+
+.chart-point-circle:hover,
+.chart-point-circle.is-hovered {
+  r: 6.5;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+}
+
+/* Bar Chart styles */
+.chart-bar-rect {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.chart-bar-rect:hover,
+.chart-bar-rect.is-hovered {
+  filter: brightness(1.1);
+  transform-origin: bottom;
+}
+
+/* Tooltip inside SVG or overlay */
+.chart-tooltip-group {
+  pointer-events: none;
+  transition: transform 0.15s ease-out;
+}
+
+.chart-tooltip-bg {
+  fill: #19142b;
+  filter: drop-shadow(0 6px 14px rgba(20, 14, 38, 0.25));
+  rx: 8;
+  ry: 8;
+}
+
+.chart-tooltip-text-label {
+  fill: #c5beea;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.chart-tooltip-text-rev {
+  fill: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.chart-tooltip-text-meta {
+  fill: #9a93b5;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Crosshair guide */
+.chart-crosshair-line {
+  stroke: #5b3fd3;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+/* Empty & Loading states */
+.modern-chart-empty {
+  min-height: 240px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  color: #736c86;
+}
+
+.modern-chart-empty svg {
+  margin: 0 auto;
+  color: #bbb3d3;
+}
+
+.modern-chart-empty h3 {
+  font-size: 16px;
+  color: #31284d;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .admin-sales-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .admin-sales-kpis {
+    grid-template-columns: 1fr;
+  }
+  .admin-sales-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-period-toggles {
+    width: 100%;
+    justify-content: space-around;
+  }
+}

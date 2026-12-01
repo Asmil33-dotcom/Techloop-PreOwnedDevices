@@ -1,0 +1,535 @@
+.admin-order-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.admin-order-metrics > div {
+  padding: 18px;
+  border: 1px solid #e6e3ee;
+  border-radius: 12px;
+  background: #fff;
+}
+.admin-order-metrics span,
+.admin-order-modal span,
+.admin-order-modal address span {
+  display: block;
+  color: var(--text-light);
+  font-size: 13px;
+}
+.admin-order-metrics strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 24px;
+}
+
+.admin-order-filters {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.6fr) repeat(3, minmax(150px, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+.admin-order-filters label {
+  display: grid;
+  gap: 6px;
+  color: #514b62;
+  font-size: 13px;
+  font-weight: 700;
+}
+.admin-order-filters input,
+.admin-order-filters select,
+.admin-order-detail-grid select {
+  min-height: 41px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-dark);
+  font: inherit;
+}
+.admin-order-filters .admin-clear-filters {
+  border: 1px solid #e0daf2;
+}
+
+.admin-orders-table small {
+  margin-top: 4px;
+}
+.admin-table-card.admin-orders-table {
+  overflow: visible;
+}
+@media (max-width: 900px) {
+  .admin-table-card.admin-orders-table {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+}
+
+.admin-orders-table td.admin-order-status-cell {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Base status & payment badge styles */
+.admin-order-payment {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 99px;
+  background: #f4f2fa;
+  color: #514b62;
+  font-size: 12px;
+  font-weight: 750;
+  border: 1px solid transparent;
+}
+
+/* =========================================
+   STATUS BUTTON & CUSTOM DROPDOWN SYSTEM
+   ========================================= */
+.admin-status-dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.admin-status-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 6px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  border: 1px solid transparent !important;
+  transition: all 0.15s ease-in-out !important;
+  outline: none !important;
+  font-family: inherit !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.admin-status-button:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.admin-status-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.admin-status-button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.25) !important;
+}
+
+.admin-status-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-status-button .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.admin-status-button .status-label {
+  font-weight: 700;
+}
+
+.admin-status-button .status-chevron {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.admin-status-button.is-open .status-chevron {
+  transform: rotate(180deg);
+}
+
+.admin-status-button .status-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: adminStatusSpin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes adminStatusSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Status Button Themes */
+.admin-status-button.status-pending {
+  background-color: #fff8e6 !important;
+  color: #b54708 !important;
+  border-color: #fedf89 !important;
+}
+.admin-status-button.status-pending .status-dot {
+  background-color: #d97706;
+}
+
+.admin-status-button.status-confirmed {
+  background-color: #eff8ff !important;
+  color: #175cd3 !important;
+  border-color: #b2ddff !important;
+}
+.admin-status-button.status-confirmed .status-dot {
+  background-color: #2563eb;
+}
+
+.admin-status-button.status-shipped {
+  background-color: #f4f3ff !important;
+  color: #5925dc !important;
+  border-color: #d9d6fe !important;
+}
+.admin-status-button.status-shipped .status-dot {
+  background-color: #7c3aed;
+}
+
+.admin-status-button.status-out_for_delivery {
+  background-color: #fff7ed !important;
+  color: #c2410c !important;
+  border-color: #fed7aa !important;
+}
+.admin-status-button.status-out_for_delivery .status-dot {
+  background-color: #ea580c;
+}
+
+.admin-status-button.status-delivered {
+  background-color: #eaf8ef !important;
+  color: #17693a !important;
+  border-color: #a6f4c5 !important;
+}
+.admin-status-button.status-delivered .status-dot {
+  background-color: #16a34a;
+}
+
+.admin-status-button.status-return_requested {
+  background-color: #fff7ed !important;
+  color: #9a3412 !important;
+  border-color: #fed7aa !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+.admin-status-button.status-return_requested .status-dot {
+  background-color: #ea580c;
+}
+
+.admin-status-button.status-returned {
+  background-color: #f4f3ff !important;
+  color: #5925dc !important;
+  border-color: #d9d6fe !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+.admin-status-button.status-returned .status-dot {
+  background-color: #7c3aed;
+}
+.admin-status-button.status-cancelled {
+  background-color: #fff1f0 !important;
+  color: #b42318 !important;
+  border-color: #fecdca !important;
+}
+.admin-status-button.status-cancelled .status-dot {
+  background-color: #dc2626;
+}
+
+/* Dropdown Floating Menu */
+.admin-status-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 200;
+  min-width: 175px;
+  background: #ffffff;
+  border: 1px solid #e4e1ec;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -3px rgba(30, 20, 60, 0.15), 0 4px 8px -2px rgba(30, 20, 60, 0.06);
+  padding: 6px;
+  animation: adminStatusFadeIn 0.15s ease-out;
+}
+
+.admin-status-menu.open-upward {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+@keyframes adminStatusFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.admin-status-menu-header {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7a738c;
+}
+
+.admin-status-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #373050;
+  transition: all 0.12s ease;
+  font-family: inherit;
+}
+
+.admin-status-menu-item:hover {
+  background: #f4f2fa;
+  color: #1e153b;
+}
+
+.admin-status-menu-item.is-selected {
+  background: #ede8fc;
+  color: var(--primary, #5b3fd3);
+  font-weight: 700;
+}
+
+.admin-status-menu-item.status-item-return_requested {
+  color: #9a3412;
+  font-weight: 750;
+}
+.admin-status-menu-item.status-item-returned {
+  color: #5925dc;
+  font-weight: 750;
+}
+
+.status-menu-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-menu-dot.dot-pending { background-color: #d97706; }
+.status-menu-dot.dot-confirmed { background-color: #2563eb; }
+.status-menu-dot.dot-shipped { background-color: #7c3aed; }
+.status-menu-dot.dot-out_for_delivery { background-color: #ea580c; }
+.status-menu-dot.dot-delivered { background-color: #16a34a; }
+.status-menu-dot.dot-return_requested { background-color: #ea580c; }
+.status-menu-dot.dot-returned { background-color: #7c3aed; }
+.status-menu-dot.dot-cancelled { background-color: #dc2626; }
+
+.status-menu-text {
+  flex: 1;
+}
+
+.status-check-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--primary, #5b3fd3);
+  flex-shrink: 0;
+}
+
+/* Modal status styling */
+.modal-status-wrapper {
+  width: 100%;
+}
+.modal-status-wrapper .admin-status-dropdown-container {
+  width: 100%;
+}
+.modal-status-wrapper .admin-status-button {
+  width: 100% !important;
+  justify-content: space-between !important;
+  min-height: 42px !important;
+  border-radius: 8px !important;
+  padding: 9px 14px !important;
+  font-size: 14px !important;
+}
+.modal-status-wrapper .admin-status-menu {
+  width: 100%;
+}
+
+.admin-order-view {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #f0edff;
+  color: var(--primary);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-order-modal-backdrop {
+  position: fixed;
+  z-index: 3000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(24, 19, 40, 0.55);
+  backdrop-filter: blur(3px);
+}
+.admin-order-modal {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(17, 12, 31, 0.3);
+}
+.admin-order-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.admin-order-modal-heading p {
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 750;
+}
+.admin-order-modal-heading h3 {
+  font-size: 23px;
+}
+.admin-order-modal-heading button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: #f3f1f8;
+  color: #4a4557;
+  font-size: 24px;
+}
+
+.admin-order-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.admin-order-detail-grid section,
+.admin-order-items {
+  display: grid;
+  gap: 6px;
+  padding: 15px;
+  border: 1px solid #ece9f2;
+  border-radius: 10px;
+}
+.admin-order-detail-grid h4,
+.admin-order-items h4 {
+  margin-bottom: 3px;
+  color: #514b62;
+  font-size: 13px;
+}
+.admin-order-detail-grid address {
+  display: grid;
+  gap: 3px;
+  font-style: normal;
+}
+
+.admin-order-items {
+  margin-top: 14px;
+}
+.admin-order-items > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid #efedf3;
+}
+.admin-order-items .admin-order-total {
+  padding-top: 13px;
+  font-size: 17px;
+}
+.admin-order-total strong {
+  color: var(--primary);
+}
+
+.admin-order-tracking {
+  display: grid;
+  gap: 14px;
+  padding: 15px;
+  margin-top: 14px;
+  border: 1px solid #ece9f2;
+  border-radius: 10px;
+}
+.admin-order-tracking h4 {
+  margin: 0;
+  color: #514b62;
+  font-size: 13px;
+}
+.admin-order-tracking-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.admin-order-tracking-fields label {
+  display: grid;
+  gap: 6px;
+  color: #514b62;
+  font-size: 13px;
+  font-weight: 700;
+}
+.admin-order-tracking-fields input {
+  min-height: 41px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-dark);
+  font: inherit;
+}
+.admin-order-tracking > button {
+  justify-self: start;
+}
+
+@media (max-width: 850px) {
+  .admin-order-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-order-filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-order-search {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 550px) {
+  .admin-order-metrics,
+  .admin-order-filters,
+  .admin-order-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-order-tracking-fields {
+    grid-template-columns: 1fr;
+  }
+  .admin-order-search {
+    grid-column: auto;
+  }
+  .admin-order-modal {
+    padding: 18px;
+  }
+  .admin-order-modal-backdrop {
+    padding: 10px;
+  }
+}

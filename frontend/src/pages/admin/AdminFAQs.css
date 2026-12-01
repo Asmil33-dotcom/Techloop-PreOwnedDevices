@@ -1,0 +1,135 @@
+.admin-faq-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.75fr) minmax(420px, 1.25fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.admin-faq-form,
+.admin-faq-list-card {
+    min-width: 0;
+}
+
+.admin-faq-form {
+    position: sticky;
+    top: 24px;
+}
+
+.admin-faq-form .admin-card-heading,
+.admin-faq-list-card .admin-card-heading {
+    margin-bottom: 18px;
+}
+
+.admin-faq-form label {
+    display: grid;
+    gap: 7px;
+    color: #373345;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.admin-faq-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.admin-faq-actions .admin-cancel-link {
+    border: 0;
+}
+
+.admin-faq-list {
+    display: grid;
+    gap: 10px;
+}
+
+.admin-faq-item {
+    padding: 16px;
+    border: 1px solid #e7e3ef;
+    border-radius: 10px;
+}
+
+.admin-faq-item-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.admin-faq-item-heading small {
+    color: #777183;
+}
+
+.faq-published,
+.faq-hidden {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.faq-published {
+    background: #dff4e7;
+    color: #17693a;
+}
+
+.faq-hidden {
+    background: #eceaf0;
+    color: #625e6b;
+}
+
+.admin-faq-item h3 {
+    margin: 10px 0 6px;
+    font-size: 16px;
+}
+
+.admin-faq-item p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #625e6b;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.admin-faq-item-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.admin-faq-item-actions button {
+    min-height: 34px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: #f0edff;
+    color: #5b3fd3;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.admin-faq-item-actions .admin-faq-delete {
+    background: #fff1f0;
+    color: #b42318;
+}
+
+@media (max-width: 1000px) {
+    .admin-faq-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-faq-actions,
+    .admin-faq-item-actions {
+        flex-wrap: wrap;
+    }
+
+    .admin-faq-actions button {
+        flex: 1;
+    }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TechLoop OTP Verification</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 30px 10px;
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+">
+
+    <div style="
+        max-width: 500px;
+        margin: auto;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+    ">
+
+        <!-- Header -->
+        <div style="
+            background: #111827;
+            padding: 25px;
+            text-align: center;
+        ">
+            <h1 style="color: #ffffff; margin: 0;">
+                TechLoop
+            </h1>
+            <p style="color: #d1d5db;">
+                Your trusted second-hand tech marketplace
+            </p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding: 35px 30px; text-align: center;">
+
+            <h2 style="color: #111827;">
+                {% if purpose == 'password_reset' %}Reset Your Password{% else %}Verify Your Email{% endif %}
+            </h2>
+
+            <p style="color: #6b7280; line-height: 1.6;">
+                {% if purpose == 'password_reset' %}We received a request to reset your TechLoop password.{% else %}Thank you for choosing TechLoop!{% endif %}
+                Use the verification code below to continue.
+            </p>
+
+            <!-- OTP -->
+            <div style="
+                background: #f3f4f6;
+                padding: 20px;
+                margin: 25px 0;
+                border-radius: 8px;
+            ">
+                <h1 style="
+                    color: #2563eb;
+                    letter-spacing: 10px;
+                    font-size: 32px;
+                    margin: 0;
+                ">
+                    {{ otp }}
+                </h1>
+            </div>
+
+            <p style="color: #6b7280;">
+                This code expires in <strong>5 minutes</strong>.
+            </p>
+
+            <p style="
+                color: #ef4444;
+                font-size: 13px;
+                margin-top: 25px;
+            ">
+                Never share this verification code with anyone.
+            </p>
+
+        </div>
+
+        <!-- Footer -->
+        <div style="
+            background: #f9fafb;
+            padding: 20px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 12px;
+        ">
+            <p>© 2026 TechLoop. All rights reserved.</p>
+            <p>Thank you for being part of TechLoop!</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
