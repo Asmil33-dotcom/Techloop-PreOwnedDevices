@@ -104,6 +104,41 @@ class RegisterSerializerValidationTests(TestCase):
             self.assertFalse(serializer.is_valid())
 
 
+class MyAccountPrivilegeProtectionTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = User.objects.create_user(
+            username='customer',
+            email='customer@example.com',
+            password='StrongPassword123!',
+            role='customer',
+        )
+        self.client.force_authenticate(self.user)
+
+    def test_profile_update_cannot_escalate_privileges(self):
+        response = self.client.patch(
+            '/api/accounts/me/',
+            {
+                'role': 'admin',
+                'is_staff': True,
+                'is_superuser': True,
+            },
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.role, 'customer')
+        self.assertFalse(self.user.is_staff)
+        self.assertFalse(self.user.is_superuser)
+        self.assertEqual(response.data['role'], 'customer')
+        self.assertFalse(response.data['is_staff'])
+        self.assertFalse(response.data['is_superuser'])
+
+        admin_response = self.client.get('/api/accounts/admin/customers/')
+        self.assertEqual(admin_response.status_code, 403)
+
+
 class OTPDeliveryTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(

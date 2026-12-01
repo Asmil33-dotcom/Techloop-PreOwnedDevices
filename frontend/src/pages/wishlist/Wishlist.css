@@ -20,6 +20,8 @@
 .wishlist-actions a, .wishlist-empty a { background: var(--primary); color: #fff; transition: background 160ms ease, transform 160ms ease; }
 .wishlist-actions a:hover, .wishlist-empty a:hover { transform: translateY(-1px); background: var(--primary-dark); }
 .wishlist-actions button { border: 1px solid #d8cffd; background: #fff; color: var(--primary); cursor: pointer; transition: background 160ms ease; }
+.wishlist-actions .wishlist-view-button { border-color: var(--primary); background: var(--primary); color: #fff; }
+.wishlist-actions .wishlist-view-button:disabled { cursor: not-allowed; opacity: .7; }
 .wishlist-actions .wishlist-buy-button { border-color: var(--primary); background: var(--primary); color: #fff; }
 .wishlist-actions .wishlist-buy-button:hover:not(:disabled) { background: var(--primary-dark); }
 .wishlist-actions button:hover:not(:disabled) { background: #f0edff; }

@@ -125,7 +125,17 @@ function Wishlist() {
                                         <span className="wishlist-unavailable">Currently unavailable</span>
                                     )}
                                     <div className="wishlist-actions">
-                                        <Link to={`/products/${product.id}`}>View product</Link>
+                                        {product.status === 'active' ? (
+                                            <Link to={`/products/${product.id}`}>View product</Link>
+                                        ) : (
+                                            <button
+                                                type="button"
+                                                className="wishlist-view-button"
+                                                disabled
+                                            >
+                                                View product
+                                            </button>
+                                        )}
                                         <button
                                             type="button"
                                             className="wishlist-buy-button"

@@ -149,6 +149,7 @@ class UserDetailsSerializer(serializers.ModelSerializer):
             'is_superuser',
             'created_at',
         ]
+        read_only_fields = ['role', 'is_staff', 'is_superuser']
 
 class ChangePasswordSerializer(serializers.Serializer):
 
