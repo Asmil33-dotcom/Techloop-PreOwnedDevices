@@ -124,4 +124,5 @@ function App() {
         </AuthProvider>
     );
 }
+console.log("App component rendered");
 export default App;
