@@ -1,7 +1,12 @@
 import axios from 'axios';
 
+const apiBaseUrl = (
+    import.meta.env.VITE_API_BASE_URL ||
+    'http://127.0.0.1:8000'
+).replace(/\/$/, '');
+
 const api = axios.create({
-    baseURL: 'http://127.0.0.1:8000/api/',
+    baseURL: `${apiBaseUrl}/api/`,
 });
 
 // Automatically attach access token from sessionStorage (scoped to current tab)
@@ -41,7 +46,7 @@ api.interceptors.response.use(
 
                 // Request a new access token
                 const response = await axios.post(
-                    'http://127.0.0.1:8000/api/token/refresh/',
+                    `${apiBaseUrl}/api/token/refresh/`,
                     {
                         refresh: refreshToken
                     }
