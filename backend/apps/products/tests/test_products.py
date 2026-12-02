@@ -18,7 +18,7 @@ from rest_framework.test import APIClient
 from apps.accounts.models import User
 from config.image_validators import validate_image_file, MAX_IMAGE_UPLOAD_SIZE
 from config.storage import TechLoopMediaCloudinaryStorage
-from .models import Category, Product, ProductImage
+from ..models import Category, Product, ProductImage
 
 
 class ProductReservationLimitTests(TestCase):
