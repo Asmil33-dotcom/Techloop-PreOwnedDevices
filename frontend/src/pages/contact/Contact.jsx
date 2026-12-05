@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../context/useAuth';
 import { useNotifications } from '../../context/NotificationContext';
 import './Contact.css';
 
@@ -14,6 +15,7 @@ const initialForm = {
 };
 
 function Contact() {
+    const { isAdmin } = useAuth();
     const { notify } = useNotifications();
     const [form, setForm] = useState(initialForm);
     const [submitting, setSubmitting] = useState(false);
@@ -141,6 +143,9 @@ function Contact() {
                         <p>Fields marked with * are required.</p>
                     </div>
 
+                    {isAdmin ? (
+                        <p>Admin accounts can view contact information but cannot submit customer support requests.</p>
+                    ) : (
                     <form className="contact-form" onSubmit={handleSubmit} noValidate>
                         <div className="contact-field contact-field-full">
                             <label htmlFor="contact-category">Topic *</label>
@@ -251,6 +256,7 @@ function Contact() {
                             </button>
                         </div>
                     </form>
+                    )}
                 </div>
             </section>
         </main>

@@ -1,9 +1,9 @@
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.permissions import IsCustomer
 from .models import Cart
 from .serializers import (
     CartItemCreateSerializer,
@@ -19,7 +19,7 @@ from .services import (
 
 
 class CartView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get(self, request):
         release_expired_reservations(request.user)
@@ -36,7 +36,7 @@ class CartView(APIView):
 
 
 class CartItemCollectionView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request):
         input_serializer = CartItemCreateSerializer(data=request.data)
@@ -63,7 +63,7 @@ class CartItemCollectionView(APIView):
 
 
 class CartItemDetailView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def delete(self, request, pk):
         if not remove_cart_item(request.user, pk):

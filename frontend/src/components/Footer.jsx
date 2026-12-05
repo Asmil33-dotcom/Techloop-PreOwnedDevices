@@ -1,8 +1,11 @@
 
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/useAuth';
 import './Footer.css';
 
 const Footer = () => {
+  const { isAdmin, isCustomer } = useAuth();
+
   return (
     <footer className="footer">
       <div className="container footer-container">
@@ -14,7 +17,11 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Account</h4>
           <ul className="footer-links">
-            <li><Link to="/profile">Profile</Link></li>
+            {isAdmin ? (
+              <li><Link to="/admin">Admin dashboard</Link></li>
+            ) : isCustomer ? (
+              <li><Link to="/profile">Profile</Link></li>
+            ) : null}
           </ul>
         </div>
 
@@ -23,7 +30,7 @@ const Footer = () => {
           <ul className="footer-links">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/products">Products</Link></li>
-            <li><Link to="/cart">Cart</Link></li>
+            {!isAdmin && <li><Link to="/cart">Cart</Link></li>}
           </ul>
         </div>
 

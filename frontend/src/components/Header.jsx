@@ -22,7 +22,7 @@ function MenuIcon() {
 }
 
 function Header() {
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, isAdmin, isCustomer } = useAuth();
     const { items: wishlistItems } = useWishlist();
     const { cartCount } = useCart();
     const wishlistCount = Array.isArray(wishlistItems) ? wishlistItems.length : 0;
@@ -77,7 +77,7 @@ function Header() {
                 {/* Actions */}
                 <div className="header-actions">
 
-                    {isAuthenticated && (
+                    {isCustomer && (
                         <Link to="/wishlist" className="wishlist-icon" aria-label={`View wishlist (${wishlistCount} items)`}>
                             <span className="icon-badge-wrapper">
                                 <HeartIcon />
@@ -91,21 +91,25 @@ function Header() {
                         </Link>
                     )}
 
-                    <Link to="/cart" className="cart-icon" aria-label={`View cart (${cartCount} items)`}>
-                        <span className="icon-badge-wrapper">
-                            <CartIcon />
-                            {cartCount > 0 && (
-                                <span className="header-badge" aria-label={`${cartCount} cart items`}>
-                                    {cartCount > 99 ? '99+' : cartCount}
-                                </span>
-                            )}
-                        </span>
-                        <span className="cart-label">Cart</span>
-                    </Link>
+                    {(!isAuthenticated || isCustomer) && (
+                        <Link to="/cart" className="cart-icon" aria-label={`View cart (${cartCount} items)`}>
+                            <span className="icon-badge-wrapper">
+                                <CartIcon />
+                                {cartCount > 0 && (
+                                    <span className="header-badge" aria-label={`${cartCount} cart items`}>
+                                        {cartCount > 99 ? '99+' : cartCount}
+                                    </span>
+                                )}
+                            </span>
+                            <span className="cart-label">Cart</span>
+                        </Link>
+                    )}
 
-                    {isAuthenticated ? (
+                    {isAdmin ? (
+                        <Link to="/admin" className="profile-btn">Admin dashboard</Link>
+                    ) : isCustomer ? (
                         <Link to="/profile" className="profile-btn">Profile</Link>
-                    ) : (
+                    ) : !isAuthenticated ? (
                         <div className="auth-buttons">
                             <Link to="/login" className="login-btn">
                                 Sign in
@@ -114,7 +118,7 @@ function Header() {
                                 Create account
                             </Link>
                         </div>
-                    )}
+                    ) : null}
 
                 </div>
 

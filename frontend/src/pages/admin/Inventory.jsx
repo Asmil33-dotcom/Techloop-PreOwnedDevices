@@ -69,7 +69,7 @@ function AdminInventory() {
     }, [fetchProducts]);
 
     useEffect(() => {
-        api.get('categories/', { params: { page_size: 100 } })
+        api.get('categories/', { params: { admin_view: 'true', page_size: 100 } })
             .then((response) => setCategories(asList(response.data)))
             .catch(() => setCategories([]));
     }, []);

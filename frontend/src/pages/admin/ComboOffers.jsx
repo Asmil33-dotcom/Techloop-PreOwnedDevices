@@ -67,7 +67,7 @@ function AdminComboOffers() {
         setIsLoading(true);
         try {
             const response = await api.get('combo-offers/', {
-                params: { page: pageNumber, page_size: pageSize }
+                params: { admin_view: 'true', page: pageNumber, page_size: pageSize }
             });
             setOffers(Array.isArray(response.data) ? response.data : response.data.results || []);
             setPagination({ count: response.data?.count ?? (Array.isArray(response.data) ? response.data.length : response.data.results?.length || 0) });

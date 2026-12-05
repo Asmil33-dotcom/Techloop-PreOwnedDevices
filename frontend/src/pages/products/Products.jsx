@@ -7,6 +7,7 @@ import Pagination from '../../components/Pagination';
 import { useNotifications } from '../../context/NotificationContext';
 import { useWishlist } from '../../context/useWishlist';
 import { useCart } from '../../context/useCart';
+import { useAuth } from '../../context/useAuth';
 import WishlistButton from '../../components/WishlistButton';
 import './Products.css';
 
@@ -35,6 +36,7 @@ function Products() {
     const { notify } = useNotifications();
     const { isWishlisted, removeFromWishlist } = useWishlist();
     const { reloadCart } = useCart();
+    const { isAdmin } = useAuth();
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
     const [search, setSearch] = useState('');
@@ -239,14 +241,16 @@ function Products() {
                                                 <Link to={`/products/${product.id}`} className="view-details-btn">
                                                     View details
                                                 </Link>
-                                                <button
-                                                    type="button"
-                                                    className="add-to-cart-btn"
-                                                    onClick={() => handleAddToCart(product)}
-                                                    disabled={addingProductId === product.id}
-                                                >
-                                                    {addingProductId === product.id ? 'Adding…' : 'Add to cart'}
-                                                </button>
+                                                {!isAdmin && (
+                                                    <button
+                                                        type="button"
+                                                        className="add-to-cart-btn"
+                                                        onClick={() => handleAddToCart(product)}
+                                                        disabled={addingProductId === product.id}
+                                                    >
+                                                        {addingProductId === product.id ? 'Adding…' : 'Add to cart'}
+                                                    </button>
+                                                )}
                                             </div>
                                         )}
                                     </div>

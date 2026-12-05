@@ -43,6 +43,7 @@ import { WishlistProvider } from './context/WishlistContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 
 import ProtectedRoute from './components/ProtectedRoute';
+import CustomerOnlyRoute from './components/CustomerOnlyRoute';
 import GuestRoute from './components/GuestRoute';
 import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
@@ -66,7 +67,9 @@ function AppRoutes() {
                     <Route path="/products/:id" element={<ProductDetails />} />
                     <Route path="/combo-offers/:id" element={<ComboOfferDetails />} />
                     <Route path="/reviews" element={<Reviews />} />
-                    <Route path="/cart" element={<Cart />} />
+                    <Route element={<CustomerOnlyRoute />}>
+                        <Route path="/cart" element={<Cart />} />
+                    </Route>
                     <Route path="/forgot-password" element={<ForgotPassword />} />
                     {/* Guest Routes */}
                     <Route element={<GuestRoute />}>

@@ -81,7 +81,9 @@ function AddProduct() {
     useEffect(() => {
         async function loadProductForm() {
             try {
-                const categoryResponse = await api.get('categories/', { params: { page_size: 100 } });
+                const categoryResponse = await api.get('categories/', {
+                    params: { admin_view: 'true', page_size: 100 }
+                });
                 setCategories(Array.isArray(categoryResponse.data) ? categoryResponse.data : categoryResponse.data.results || []);
 
                 if (isEditMode) {

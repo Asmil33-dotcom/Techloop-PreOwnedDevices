@@ -9,6 +9,10 @@ export function AuthProvider({ children }) {
         !!sessionStorage.getItem('access_token')
     );
     const [loading, setLoading] = useState(false);
+    const isAdmin = Boolean(
+        user && (user.role === 'admin' || user.is_staff || user.is_superuser)
+    );
+    const isCustomer = Boolean(user && user.role === 'customer' && !isAdmin);
 
     // Restore existing session for the current tab
     useEffect(() => {
@@ -112,6 +116,8 @@ export function AuthProvider({ children }) {
     const value = {
         user,
         isAuthenticated,
+        isAdmin,
+        isCustomer,
         authLoading,
         loading,
         setLoading,

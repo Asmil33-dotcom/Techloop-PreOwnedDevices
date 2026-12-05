@@ -5,6 +5,7 @@ import { addProductToCart } from '../../services/cartService';
 import { useNotifications } from '../../context/NotificationContext';
 import { useWishlist } from '../../context/useWishlist';
 import { useCart } from '../../context/useCart';
+import { useAuth } from '../../context/useAuth';
 import WishlistButton from '../../components/WishlistButton';
 import './ProductsDetails.css';
 
@@ -12,6 +13,7 @@ function ProductDetails() {
     const { notify } = useNotifications();
     const { isWishlisted, removeFromWishlist } = useWishlist();
     const { reloadCart } = useCart();
+    const { isAdmin } = useAuth();
     const { id } = useParams();
     const navigate = useNavigate();
     const [product, setProduct] = useState(null);
@@ -353,26 +355,28 @@ function ProductDetails() {
                             </dl>
                         </div>
                     )}
-                    <div className="details-actions">
-                        {product.status === 'sold' ? (
-                            <button className="details-cart-btn" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
-                                Sold out
-                            </button>
-                        ) : product.status === 'archived' ? (
-                            <button className="details-cart-btn" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
-                                Reserved by another buyer
-                            </button>
-                        ) : (
-                            <>
-                                <button className="details-cart-btn" onClick={handleAddToCart} disabled={addingToCart}>
-                                    {addingToCart ? 'Adding…' : 'Add to cart'}
+                    {!isAdmin && (
+                        <div className="details-actions">
+                            {product.status === 'sold' ? (
+                                <button className="details-cart-btn" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
+                                    Sold out
                                 </button>
-                                <button className="details-buy-btn" onClick={handleBuyNow} disabled={addingToCart}>
-                                    Buy now
+                            ) : product.status === 'archived' ? (
+                                <button className="details-cart-btn" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>
+                                    Reserved by another buyer
                                 </button>
-                            </>
-                        )}
-                    </div>
+                            ) : (
+                                <>
+                                    <button className="details-cart-btn" onClick={handleAddToCart} disabled={addingToCart}>
+                                        {addingToCart ? 'Adding…' : 'Add to cart'}
+                                    </button>
+                                    <button className="details-buy-btn" onClick={handleBuyNow} disabled={addingToCart}>
+                                        Buy now
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
 

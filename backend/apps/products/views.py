@@ -9,10 +9,10 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from apps.accounts.permissions import IsStoreAdmin
+from apps.accounts.permissions import IsCustomer, IsStoreAdmin, is_store_admin_user
 from apps.cart.services import add_product, release_product
 from config.image_validators import validate_image_file
 from config.video_validators import validate_video_file
@@ -50,7 +50,15 @@ class CategoryViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         queryset = Category.objects.all()
-        if not self.request.user.is_staff:
+        is_admin_inventory_request = (
+            self.request.query_params.get('admin_view') == 'true' and
+            is_store_admin_user(self.request.user)
+        )
+        is_admin_mutation_request = (
+            is_store_admin_user(self.request.user) and
+            self.action in ('update', 'partial_update', 'destroy')
+        )
+        if not (is_admin_inventory_request or is_admin_mutation_request):
             queryset = queryset.filter(is_active=True)
         return queryset
 
@@ -74,11 +82,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         ).prefetch_related('images')
 
         user = self.request.user
-        is_store_admin = bool(
-            user.is_authenticated and (
-                user.is_staff or getattr(user, 'role', None) == 'admin'
-            )
-        )
+        is_store_admin = is_store_admin_user(user)
         is_admin_inventory_request = (
             self.request.query_params.get('admin_view') == 'true' and
             is_store_admin
@@ -89,10 +93,15 @@ class ProductViewSet(viewsets.ModelViewSet):
                 'upload_video', 'delete_video',
             ) and is_store_admin
         )
+        is_admin_mutation_request = (
+            self.action in ('update', 'partial_update', 'destroy') and
+            is_store_admin
+        )
 
         if (
             not is_admin_inventory_request
             and not is_admin_media_request
+            and not is_admin_mutation_request
             and self.action != 'release'
         ):
             queryset = queryset.filter(status='active')
@@ -127,7 +136,7 @@ class ProductViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         if self.action in ('reserve', 'release'):
-            return [IsAuthenticated()]
+            return [IsCustomer()]
         if self.request.method in ['GET', 'HEAD', 'OPTIONS']:
             return [AllowAny()]
         return [IsStoreAdmin()]

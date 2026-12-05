@@ -1,5 +1,6 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { useAuth } from '../context/useAuth';
 import './Admin.css';
 
 const navigationSections = [
@@ -50,6 +51,14 @@ const navigationSections = [
 ];
 
 function AdminLayout() {
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        logout();
+        navigate('/login', { replace: true });
+    }
+
     return (
         <div className="admin-shell">
             <aside className="admin-sidebar">
@@ -84,7 +93,16 @@ function AdminLayout() {
             <section className="admin-main">
                 <header className="admin-topbar">
                     <div><p>STORE MANAGEMENT</p><h1>Admin panel</h1></div>
-                    <Link to="/" className="admin-store-link">View storefront</Link>
+                    <div className="admin-topbar-actions">
+                        <Link to="/" className="admin-store-link">View storefront</Link>
+                        <button
+                            type="button"
+                            className="admin-logout-button"
+                            onClick={handleLogout}
+                        >
+                            Log out
+                        </button>
+                    </div>
                 </header>
                 <Breadcrumbs />
                 <Outlet />

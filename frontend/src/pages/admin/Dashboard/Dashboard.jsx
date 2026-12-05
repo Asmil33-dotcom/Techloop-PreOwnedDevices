@@ -69,7 +69,7 @@ function AdminDashboard() {
             try {
                 const [productsResponse, categoriesResponse] = await Promise.all([
                     getProducts({ admin_view: 'true' }),
-                    getCategories(),
+                    getCategories({ admin_view: 'true' }),
                 ]);
                 const products = asList(productsResponse);
                 setStatistics({

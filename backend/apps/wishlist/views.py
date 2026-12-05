@@ -1,15 +1,15 @@
 from django.db import IntegrityError, transaction
 from rest_framework import generics, status
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from apps.accounts.permissions import IsCustomer
 from apps.products.models import Product
 from .models import WishlistItem
 from .serializers import WishlistItemSerializer
 
 
 class WishlistListCreateView(generics.ListCreateAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
     serializer_class = WishlistItemSerializer
 
     def get_queryset(self):
@@ -53,7 +53,7 @@ class WishlistListCreateView(generics.ListCreateAPIView):
 
 
 class WishlistItemDeleteView(generics.DestroyAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
     lookup_url_kwarg = 'product_id'
 
     def get_object(self):

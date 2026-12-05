@@ -5,7 +5,7 @@ import { useNotifications } from '../../context/NotificationContext';
 import './Reviews.css';
 
 function Reviews() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isAdmin, isCustomer } = useAuth();
   const { notify } = useNotifications();
   const isLoggedIn = Boolean(user || isAuthenticated || sessionStorage.getItem('access_token'));
   const [reviews, setReviews] = useState([]);
@@ -116,7 +116,7 @@ function Reviews() {
 
         <div className="review-form-container">
           <h3>Write a Review</h3>
-          {isLoggedIn ? (
+          {isCustomer ? (
             <form onSubmit={handleSubmit} className="review-form">
               <div className="form-group">
                 <label id="store-review-rating-label">Rating</label>
@@ -151,6 +151,8 @@ function Reviews() {
                 {submitting ? 'Submitting…' : 'Submit Review'}
               </button>
             </form>
+          ) : isAdmin ? (
+            <p>Admin accounts can read reviews but cannot submit customer reviews.</p>
           ) : (
             <p>Please log in to leave a review.</p>
           )}

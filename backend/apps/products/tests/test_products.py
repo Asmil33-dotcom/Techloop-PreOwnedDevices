@@ -221,6 +221,19 @@ class ProductImageApiTests(TestCase):
             kwargs={'pk': self.product.pk, 'image_id': image_id}
         )
 
+    def test_admin_can_update_a_draft_product(self):
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            reverse('products-detail', kwargs={'pk': self.product.pk}),
+            {'name': 'Updated draft product'},
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.name, 'Updated draft product')
+
     def test_admin_can_upload_multiple_images_to_a_draft_product(self):
         self.client.force_authenticate(user=self.admin)
 

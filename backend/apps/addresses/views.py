@@ -2,10 +2,10 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 
 from rest_framework import generics, status
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
+from apps.accounts.permissions import IsCustomer
 from .models import Address
 from .serializers import AddressSerializer
 
@@ -16,7 +16,7 @@ class AddressListCreateView(generics.ListCreateAPIView):
 
     serializer_class = AddressSerializer
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get_queryset(self):
 
@@ -55,7 +55,7 @@ class AddressDetailView(generics.RetrieveUpdateDestroyAPIView):
 
     serializer_class = AddressSerializer
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get_queryset(self):
 
@@ -102,7 +102,7 @@ class AddressDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 class SetDefaultAddressView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def patch(self, request, pk):
 

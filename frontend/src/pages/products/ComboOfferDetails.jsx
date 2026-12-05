@@ -4,6 +4,7 @@ import api from '../../services/api';
 import { addComboOfferToCart } from '../../services/comboOfferCart';
 import { useNotifications } from '../../context/NotificationContext';
 import { useCart } from '../../context/useCart';
+import { useAuth } from '../../context/useAuth';
 import productPlaceholder from '../../assets/product-placeholder.svg';
 import './ComboOfferDetails.css';
 
@@ -12,6 +13,7 @@ function ComboOfferDetails() {
     const navigate = useNavigate();
     const { notify } = useNotifications();
     const { reloadCart } = useCart();
+    const { isAdmin } = useAuth();
     const [offer, setOffer] = useState(null);
     const [loadedOfferId, setLoadedOfferId] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -168,23 +170,25 @@ function ComboOfferDetails() {
                         <h2>Offer details</h2>
                         <p>{offer.description}</p>
                     </section>
-                    <div className="combo-offer-details-actions">
-                        <button
-                            type="button"
-                            onClick={() => handleAddToCart()}
-                            disabled={isAddingToCart}
-                        >
-                            {isAddingToCart ? 'Adding…' : 'Add offer to cart'}
-                        </button>
-                        <button
-                            type="button"
-                            className="combo-offer-buy-button"
-                            onClick={() => handleAddToCart(true)}
-                            disabled={isAddingToCart}
-                        >
-                            Buy now
-                        </button>
-                    </div>
+                    {!isAdmin && (
+                        <div className="combo-offer-details-actions">
+                            <button
+                                type="button"
+                                onClick={() => handleAddToCart()}
+                                disabled={isAddingToCart}
+                            >
+                                {isAddingToCart ? 'Adding…' : 'Add offer to cart'}
+                            </button>
+                            <button
+                                type="button"
+                                className="combo-offer-buy-button"
+                                onClick={() => handleAddToCart(true)}
+                                disabled={isAddingToCart}
+                            >
+                                Buy now
+                            </button>
+                        </div>
+                    )}
                 </div>
             </article>
             {isZoomOpen && (

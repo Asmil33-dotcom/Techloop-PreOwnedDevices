@@ -1,7 +1,7 @@
 from rest_framework import viewsets, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from apps.accounts.permissions import IsStoreAdmin
+from apps.accounts.permissions import IsCustomer, IsStoreAdmin
 from .models import Review
 from .serializers import ReviewSerializer
 
@@ -13,7 +13,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
         if self.action in ['list', 'retrieve', 'top_rated']:
             permission_classes = [permissions.AllowAny]
         elif self.action in ['create']:
-            permission_classes = [permissions.IsAuthenticated]
+            permission_classes = [IsCustomer]
         else:
             permission_classes = [IsStoreAdmin]
         return [permission() for permission in permission_classes]

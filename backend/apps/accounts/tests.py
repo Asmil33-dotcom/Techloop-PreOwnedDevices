@@ -138,6 +138,60 @@ class MyAccountPrivilegeProtectionTests(TestCase):
         admin_response = self.client.get('/api/accounts/admin/customers/')
         self.assertEqual(admin_response.status_code, 403)
 
+    def test_admin_can_browse_catalog_but_cannot_use_customer_actions(self):
+        admin = User.objects.create_user(
+            username='read-only-admin',
+            email='read-only-admin@example.com',
+            password='StrongPassword123!',
+            role='admin',
+        )
+        self.client.force_authenticate(admin)
+
+        self.assertEqual(self.client.get('/api/accounts/me/').status_code, 200)
+        self.assertEqual(self.client.get('/api/products/').status_code, 200)
+        self.assertEqual(self.client.get('/api/categories/').status_code, 200)
+
+        customer_actions = (
+            self.client.patch(
+                '/api/accounts/me/',
+                {'first_name': 'Changed'},
+                format='json',
+            ),
+            self.client.get('/api/cart/'),
+            self.client.post(
+                '/api/cart/items/',
+                {'product_id': 1},
+                format='json',
+            ),
+            self.client.get('/api/wishlist/'),
+            self.client.post(
+                '/api/wishlist/',
+                {'product_id': 1},
+                format='json',
+            ),
+            self.client.post('/api/products/1/reserve/', {}, format='json'),
+            self.client.post('/api/combo-offers/1/reserve/', {}, format='json'),
+            self.client.post('/api/orders/checkout/', {}, format='json'),
+            self.client.post(
+                '/api/reviews/',
+                {'rating': 5, 'comment': 'A test review.'},
+                format='json',
+            ),
+            self.client.post(
+                '/api/contact-messages/',
+                {
+                    'name': 'Admin',
+                    'email': admin.email,
+                    'category': 'other',
+                    'subject': 'Test',
+                    'message': 'This is a test message.',
+                },
+                format='json',
+            ),
+        )
+
+        self.assertTrue(all(response.status_code == 403 for response in customer_actions))
+
 
 class OTPDeliveryTests(TestCase):
     def setUp(self):

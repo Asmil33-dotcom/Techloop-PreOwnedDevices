@@ -1,7 +1,7 @@
 from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import ValidationError
 
+from apps.accounts.permissions import IsCustomer
 from .models import Profile
 from .serializers import ProfileSerializer
 
@@ -11,7 +11,7 @@ class CreateProfileView(generics.CreateAPIView):
 
     serializer_class = ProfileSerializer
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def perform_create(self, serializer):
         profile, _ = Profile.objects.get_or_create(
@@ -26,7 +26,7 @@ class MyProfileView(generics.RetrieveUpdateAPIView):
 
     serializer_class = ProfileSerializer
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get_object(self):
 

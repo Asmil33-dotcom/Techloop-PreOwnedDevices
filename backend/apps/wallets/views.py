@@ -11,11 +11,10 @@ import hmac
 import requests
 
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.accounts.permissions import IsStoreAdmin
+from apps.accounts.permissions import IsCustomer, IsStoreAdmin
 from apps.orders.models import Order
 from .models import Wallet, WalletTransaction, WalletDeposit
 from .serializers import (
@@ -29,7 +28,7 @@ from .services import adjust_wallet, credit_refund
 
 
 class CustomerWalletView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get(self, request):
         wallet, _ = Wallet.objects.get_or_create(user=request.user)
@@ -37,7 +36,7 @@ class CustomerWalletView(APIView):
 
 
 class CustomerWalletTransactionsView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get(self, request):
         wallet, _ = Wallet.objects.get_or_create(user=request.user)
@@ -55,7 +54,7 @@ class CustomerWalletTransactionsView(APIView):
 
 
 class WalletDepositCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request):
         try:
@@ -104,7 +103,7 @@ class WalletDepositCreateView(APIView):
 
 
 class WalletDepositVerifyView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request):
         razorpay_order_id = request.data.get('razorpay_order_id', '').strip()
@@ -163,7 +162,7 @@ class WalletDepositVerifyView(APIView):
 
 
 class WalletPaymentView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk, user=request.user)

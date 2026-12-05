@@ -29,7 +29,7 @@ function AdminCategories() {
 
     const fetchCategories = useCallback(async (pageNumber = page) => {
         const response = await api.get('categories/', {
-            params: { page: pageNumber, page_size: pageSize }
+            params: { admin_view: 'true', page: pageNumber, page_size: pageSize }
         });
         return response.data;
     }, [page, pageSize]);

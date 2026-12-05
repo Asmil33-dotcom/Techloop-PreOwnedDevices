@@ -1,6 +1,6 @@
 from django.db.models import Q
 from rest_framework import permissions, viewsets
-from apps.accounts.permissions import IsStoreAdmin
+from apps.accounts.permissions import IsCustomer, IsStoreAdmin
 from .models import ContactMessage
 from .serializers import ContactMessageSerializer
 
@@ -11,6 +11,8 @@ class ContactMessageViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         if self.action == 'create':
+            if self.request.user.is_authenticated:
+                return [IsCustomer()]
             return [permissions.AllowAny()]
         return [IsStoreAdmin()]
 

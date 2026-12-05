@@ -10,16 +10,15 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.addresses.models import Address
+from apps.accounts.permissions import IsCustomer, IsStoreAdmin
 from apps.cart.models import Cart, CartItem
 from apps.cart.services import release_expired_reservations
 from apps.combo_offers.models import ComboOffer
 from apps.products.models import Product
-from apps.accounts.permissions import IsStoreAdmin
 from config.pagination import StorePageNumberPagination
 
 from .models import Order, OrderItem, OrderCancellation, OrderReturn
@@ -31,7 +30,7 @@ from .serializers import (
 
 
 class OrderCancelView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk, user=request.user)
@@ -83,7 +82,7 @@ class OrderCancelView(APIView):
 
 
 class OrderReturnView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk, user=request.user)
@@ -221,7 +220,7 @@ class AdminReturnActionView(APIView):
 
 
 class CustomerReturnsListView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get(self, request):
         from django.db.models import Q
@@ -321,7 +320,7 @@ def mark_order_items_reserved(order):
 
 
 class CheckoutView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request):
         address_id = request.data.get('address_id')
@@ -502,7 +501,7 @@ class CheckoutView(APIView):
 
 
 class VerifyRazorpayPaymentView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request, pk):
         order = get_object_or_404(
@@ -569,7 +568,7 @@ class VerifyRazorpayPaymentView(APIView):
 
 
 class RetryPaymentView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk, user=request.user)
@@ -708,7 +707,7 @@ class RetryPaymentView(APIView):
 
 
 class MarkPaymentFailedView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk, user=request.user)
@@ -733,7 +732,7 @@ class MarkPaymentFailedView(APIView):
 
 
 class OrderDetailView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get(self, request, pk):
         order = get_object_or_404(Order, pk=pk, user=request.user)
@@ -741,7 +740,7 @@ class OrderDetailView(APIView):
 
 
 class OrderListView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsCustomer]
 
     def get(self, request):
         orders = Order.objects.filter(user=request.user).select_related(

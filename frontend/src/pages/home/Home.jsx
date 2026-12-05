@@ -7,6 +7,7 @@ import { addComboOfferToCart as addOfferToCart } from '../../services/comboOffer
 import { useNotifications } from '../../context/NotificationContext';
 import { useWishlist } from '../../context/useWishlist';
 import { useCart } from '../../context/useCart';
+import { useAuth } from '../../context/useAuth';
 import WishlistButton from '../../components/WishlistButton';
 import TopReviews from './TopReviews';
 import heroImage from '../../assets/apple-silicon-mac-lineup-wwdc-2022-feature-purple.webp';
@@ -18,6 +19,7 @@ function Home() {
     const { notify } = useNotifications();
     const { isWishlisted, removeFromWishlist } = useWishlist();
     const { reloadCart } = useCart();
+    const { isAdmin } = useAuth();
     const [products, setProducts] = useState([]);
     const [coupons, setCoupons] = useState([]);
     const [couponTickerCopies, setCouponTickerCopies] = useState(1);
@@ -313,14 +315,16 @@ function Home() {
                                                 >
                                                     View offer
                                                 </Link>
-                                                <button
-                                                    type="button"
-                                                    className="combo-offer-cart-button"
-                                                    disabled={addingOfferId === offer.id}
-                                                    onClick={() => addComboOfferToCart(offer)}
-                                                >
-                                                    {addingOfferId === offer.id ? 'Reserving…' : 'Add to cart'}
-                                                </button>
+                                                {!isAdmin && (
+                                                    <button
+                                                        type="button"
+                                                        className="combo-offer-cart-button"
+                                                        disabled={addingOfferId === offer.id}
+                                                        onClick={() => addComboOfferToCart(offer)}
+                                                    >
+                                                        {addingOfferId === offer.id ? 'Reserving…' : 'Add to cart'}
+                                                    </button>
+                                                )}
                                             </div>
                                         </div>
                                     </article>
@@ -372,7 +376,11 @@ function Home() {
                                         {product.id && (
                                             <div className="home-card-actions">
                                                 <Link className="view-product-btn" to={`/products/${product.id}`}>View details</Link>
-                                                <button className="quick-cart-btn" onClick={() => addToCart(product)}>Add to cart</button>
+                                                {!isAdmin && (
+                                                    <button className="quick-cart-btn" onClick={() => addToCart(product)}>
+                                                        Add to cart
+                                                    </button>
+                                                )}
                                             </div>
                                         )}
                                     </div>

@@ -32,6 +32,12 @@
   margin-bottom: 34px;
 }
 
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .admin-page-heading {
   display: flex;
   justify-content: space-between;
@@ -431,6 +437,25 @@
 .admin-stat-card a {
   color: var(--primary);
   font-weight: 750;
+}
+
+.admin-logout-button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  color: #912018;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.admin-logout-button:hover {
+  color: #6d1812;
+}
+
+.admin-logout-button:focus-visible {
+  outline: 3px solid rgba(180, 35, 24, 0.3);
+  outline-offset: 2px;
 }
 
 .admin-primary-button,
@@ -934,6 +959,11 @@
 
 /* Responsive layout */
 @media (max-width: 700px) {
+  .admin-topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
   .admin-shell {
     grid-template-columns: minmax(0, 1fr);
   }

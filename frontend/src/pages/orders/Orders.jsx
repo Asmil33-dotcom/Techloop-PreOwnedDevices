@@ -154,7 +154,6 @@ function Orders() {
                             >
                                 <option value="all">All payment methods</option>
                                 <option value="cod">Cash on Delivery</option>
-                                <option value="upi">UPI</option>
                                 <option value="wallet">Wallet</option>
                                 <option value="razorpay">Razorpay</option>
                             </select>

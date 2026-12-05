@@ -16,6 +16,7 @@ from django.contrib.auth.hashers import check_password
 from .models import User, EmailOTP, PendingRegistration
 from .serializers import (SendOTPSerializer,VerifyOTPSerializer,ResetPasswordOTPSerializer)
 from .services import generate_and_send_otp, resend_registration_otp
+from .permissions import IsCustomer
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.tokens import RefreshToken, TokenError
 from .serializers import CustomTokenObtainPairSerializer, GoogleAuthorizationCodeSerializer
@@ -28,6 +29,12 @@ class RegisterView(generics.CreateAPIView):
 class MyAccountView(generics.RetrieveUpdateAPIView):
     serializer_class = UserDetailsSerializer
     permission_classes = [IsAuthenticated]
+
+    def get_permissions(self):
+        if self.request.method in ('GET', 'HEAD', 'OPTIONS'):
+            return [IsAuthenticated()]
+        return [IsCustomer()]
+
     def get_object(self):
         return self.request.user
 

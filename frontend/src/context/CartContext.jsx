@@ -19,13 +19,13 @@ function getActiveReservationCount(items) {
 }
 
 export function CartProvider({ children }) {
-    const { isAuthenticated, authLoading, user } = useAuth();
+    const { authLoading, isCustomer, user } = useAuth();
     const [cartItems, setCartItems] = useState([]);
     const [cartCount, setCartCount] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
 
     const reloadCart = useCallback(async () => {
-        if (!isAuthenticated) {
+        if (!isCustomer) {
             setCartItems([]);
             setCartCount(0);
             return;
@@ -42,22 +42,24 @@ export function CartProvider({ children }) {
         } finally {
             setIsLoading(false);
         }
-    }, [isAuthenticated]);
+    }, [isCustomer]);
 
     useEffect(() => {
-        if (authLoading) return;
-        if (!isAuthenticated) {
-            setCartItems([]);
-            setCartCount(0);
-            return;
-        }
+        if (authLoading || !isCustomer) return;
 
-        reloadCart();
-    }, [authLoading, isAuthenticated, reloadCart, user?.id]);
+        let isCurrentEffect = true;
+        Promise.resolve().then(() => {
+            if (isCurrentEffect) reloadCart();
+        });
+
+        return () => {
+            isCurrentEffect = false;
+        };
+    }, [authLoading, isCustomer, reloadCart, user?.id]);
 
     // Timer to recompute active count and trigger reload once an item's reservation expires
     useEffect(() => {
-        if (!isAuthenticated || cartItems.length === 0) return undefined;
+        if (!isCustomer || cartItems.length === 0) return undefined;
 
         const interval = setInterval(() => {
             const activeCount = getActiveReservationCount(cartItems);
@@ -72,12 +74,12 @@ export function CartProvider({ children }) {
         }, 1000);
 
         return () => clearInterval(interval);
-    }, [isAuthenticated, cartItems, reloadCart]);
+    }, [isCustomer, cartItems, reloadCart]);
 
     const value = {
-        cartItems,
-        cartCount,
-        isLoading,
+        cartItems: isCustomer ? cartItems : [],
+        cartCount: isCustomer ? cartCount : 0,
+        isLoading: isCustomer && isLoading,
         reloadCart,
         setCartItems,
         setCartCount

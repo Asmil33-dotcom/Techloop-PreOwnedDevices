@@ -57,12 +57,23 @@ class ComboOfferApiTests(TestCase):
 
         response = self.client.get(
             reverse('combo-offers-list'),
-            {'page': 2, 'page_size': 1}
+            {'admin_view': 'true', 'page': 2, 'page_size': 1}
         )
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['count'], 2)
         self.assertEqual(len(response.data['results']), 1)
+
+    def test_admin_public_browse_contains_only_active_offers(self):
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.get(reverse('combo-offers-list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            [offer['id'] for offer in response.data['results']],
+            [self.active_offer.id]
+        )
 
     def test_public_can_load_active_offer_details(self):
         response = self.client.get(
@@ -255,7 +266,10 @@ class ComboOfferApiTests(TestCase):
         )
         self.client.force_authenticate(user=self.admin)
 
-        response = self.client.get(reverse('combo-offers-list'))
+        response = self.client.get(
+            reverse('combo-offers-list'),
+            {'admin_view': 'true'}
+        )
 
         self.assertEqual(response.status_code, 200)
         offer_data = next(

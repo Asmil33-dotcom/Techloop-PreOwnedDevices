@@ -21,7 +21,7 @@ function getWishlistItems(data) {
 }
 
 export function WishlistProvider({ children }) {
-    const { isAuthenticated, authLoading, user } = useAuth();
+    const { isCustomer, authLoading, user } = useAuth();
     const { notify } = useNotifications();
     const [items, setItems] = useState([]);
     const [itemsOwnerId, setItemsOwnerId] = useState(null);
@@ -34,7 +34,7 @@ export function WishlistProvider({ children }) {
             return undefined;
         }
 
-        if (!isAuthenticated) {
+        if (!isCustomer) {
             return undefined;
         }
 
@@ -66,7 +66,7 @@ export function WishlistProvider({ children }) {
         return () => {
             isCurrentRequest = false;
         };
-    }, [authLoading, isAuthenticated, reloadKey, user?.id]);
+    }, [authLoading, isCustomer, reloadKey, user?.id]);
 
     const reloadWishlist = useCallback(() => {
         setIsLoading(true);
@@ -103,12 +103,12 @@ export function WishlistProvider({ children }) {
     }, [notify]);
 
     const value = {
-        items: isAuthenticated && itemsOwnerId === user?.id ? items : [],
+        items: isCustomer && itemsOwnerId === user?.id ? items : [],
         isLoading: authLoading || (
-            isAuthenticated &&
+            isCustomer &&
             (isLoading || (itemsOwnerId !== user?.id && !error))
         ),
-        error: isAuthenticated ? error : '',
+        error: isCustomer ? error : '',
         isWishlisted,
         addToWishlist,
         removeFromWishlist,

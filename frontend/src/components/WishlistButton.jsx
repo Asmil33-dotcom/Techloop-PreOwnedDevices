@@ -7,12 +7,14 @@ import './WishlistButton.css';
 
 function WishlistButton({ productId, productName = 'product' }) {
     const navigate = useNavigate();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, isAdmin } = useAuth();
     const { notify } = useNotifications();
     const { isLoading, isWishlisted, addToWishlist, removeFromWishlist } = useWishlist();
     const [isUpdating, setIsUpdating] = useState(false);
     const isSaved = isWishlisted(productId);
     const action = isSaved ? 'Remove' : 'Add';
+
+    if (isAdmin) return null;
 
     async function handleToggle() {
         if (!isAuthenticated) {
