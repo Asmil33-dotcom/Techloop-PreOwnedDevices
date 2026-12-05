@@ -8,7 +8,7 @@ admin.site.site_title = 'TechLoop Admin'
 admin.site.index_title = 'Store management'
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('django-admin/', admin.site.urls),
     # Catalog resources
     path('api/', include('apps.products.urls')),
     path('api/', include('apps.combo_offers.urls')),
