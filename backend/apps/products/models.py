@@ -26,6 +26,44 @@ class Category(models.Model):
         return self.name
 
 
+class CategorySpecification(models.Model):
+    FIELD_TYPE_CHOICES = (
+        ('text', 'Text'),
+        ('number', 'Number'),
+        ('dropdown', 'Dropdown'),
+    )
+
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.CASCADE,
+        related_name='specifications'
+    )
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100)
+    field_type = models.CharField(
+        max_length=20,
+        choices=FIELD_TYPE_CHOICES,
+        default='text'
+    )
+    is_required = models.BooleanField(default=False)
+    options = models.JSONField(default=list, blank=True)
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        db_table = 'catalog_categoryspecification'
+        ordering = ['display_order', 'id']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['category', 'slug'],
+                name='unique_category_specification_slug'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.category.name}: {self.name}'
+
+
 class Product(models.Model):
     CONDITION_CHOICES = (
         ('like_new', 'Like New'),
@@ -99,6 +137,11 @@ class Product(models.Model):
             '{"battery": "5000 mAh", "color": "Black", "ram": "8 GB", "rom": "128 GB"}. '
             'Empty entries are not shown on the product details page.'
         )
+    )
+    specification_history = models.JSONField(
+        default=list,
+        blank=True,
+        help_text='Previous category specification values, retained when a product changes category.'
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

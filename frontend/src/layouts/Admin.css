@@ -589,6 +589,85 @@
   margin-bottom: 24px;
 }
 
+.admin-specification-builder {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.admin-specification-builder-heading,
+.admin-specification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-specification-builder-heading {
+  justify-content: space-between;
+}
+
+.admin-specification-builder-heading h3 {
+  margin: 0 0 4px;
+  color: var(--text-dark);
+  font-size: 16px;
+}
+
+.admin-specification-builder-heading p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.admin-specification-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-specification-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(150px, 0.7fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin-specification-row label {
+  display: grid;
+  gap: 7px;
+  color: #373345;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-specification-row input:not([type="checkbox"]),
+.admin-specification-row select,
+.admin-specification-row textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-dark);
+  font: inherit;
+}
+
+.admin-specification-actions button {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.admin-specification-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .admin-inventory-filters select,
 .admin-inventory-filters input {
   min-width: 150px;
@@ -1010,6 +1089,10 @@
   .admin-stat-grid,
   .admin-action-grid,
   .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-specification-row {
     grid-template-columns: 1fr;
   }
 

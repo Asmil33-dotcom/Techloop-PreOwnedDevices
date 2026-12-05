@@ -18,7 +18,7 @@ from rest_framework.test import APIClient
 from apps.accounts.models import User
 from config.image_validators import validate_image_file, MAX_IMAGE_UPLOAD_SIZE
 from config.storage import TechLoopMediaCloudinaryStorage
-from ..models import Category, Product, ProductImage
+from ..models import Category, CategorySpecification, Product, ProductImage
 
 
 class ProductReservationLimitTests(TestCase):
@@ -402,6 +402,12 @@ class ProductAndCategoryValidationTests(TestCase):
             password='test-password',
             role='admin'
         )
+        self.customer = User.objects.create_user(
+            username='product-customer',
+            email='product-customer@example.com',
+            password='test-password',
+            role='customer'
+        )
         self.client = APIClient()
         self.client.force_authenticate(user=self.admin)
 
@@ -414,6 +420,30 @@ class ProductAndCategoryValidationTests(TestCase):
         response = self.client.post(reverse('categories-list'), {'name': 'laptops'}, format='json')
         self.assertEqual(response.status_code, 400)
         self.assertIn('name', response.data)
+
+    def test_admin_can_create_category_with_specifications(self):
+        response = self.client.post(
+            reverse('categories-list'),
+            {
+                'name': 'Admin API category',
+                'specifications': [
+                    {
+                        'name': 'Storage',
+                        'field_type': 'dropdown',
+                        'options': ['256 GB', '512 GB'],
+                        'display_order': 0,
+                    }
+                ],
+            },
+            format='json'
+        )
+
+        self.assertEqual(response.status_code, 201, response.data)
+        self.assertEqual(response.data['specifications'][0]['name'], 'Storage')
+        self.assertEqual(
+            response.data['specifications'][0]['options'],
+            ['256 GB', '512 GB']
+        )
 
     def test_product_rejects_price_less_than_or_equal_to_zero(self):
         payload = {
@@ -478,4 +508,44 @@ class ProductAndCategoryValidationTests(TestCase):
         response = self.client.post(reverse('products-list'), payload, format='json')
         self.assertEqual(response.status_code, 400)
         self.assertIn('category', response.data)
+
+    def test_customers_can_read_but_cannot_modify_category_specifications(self):
+        specification = CategorySpecification.objects.create(
+            category=self.category,
+            name='RAM',
+            slug='ram'
+        )
+        customer_client = APIClient()
+        customer_client.force_authenticate(user=self.customer)
+
+        list_response = customer_client.get(reverse('categories-list'))
+        self.assertEqual(list_response.status_code, 200)
+        categories = (
+            list_response.data
+            if isinstance(list_response.data, list)
+            else list_response.data['results']
+        )
+        returned_category = next(
+            item for item in categories if item['id'] == self.category.pk
+        )
+        self.assertEqual(
+            returned_category['specifications'][0]['id'],
+            specification.id
+        )
+
+        create_response = customer_client.post(
+            reverse('categories-list'),
+            {
+                'name': 'Customer category',
+                'specifications': [{'name': 'Storage'}],
+            },
+            format='json'
+        )
+        update_response = customer_client.patch(
+            reverse('categories-detail', args=[self.category.pk]),
+            {'specifications': []},
+            format='json'
+        )
+        self.assertEqual(create_response.status_code, 403)
+        self.assertEqual(update_response.status_code, 403)
 

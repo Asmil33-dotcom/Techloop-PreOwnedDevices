@@ -16,20 +16,8 @@ const initialProduct = {
     condition: 'excellent',
     warranty: '',
     status: 'draft',
-    specifications: {
-        battery: '',
-        color: '',
-        ram: '',
-        rom: ''
-    }
+    specifications: {}
 };
-
-const SPECIFICATION_FIELDS = [
-    { key: 'battery', label: 'Battery', placeholder: 'For example: 5000 mAh' },
-    { key: 'color', label: 'Color', placeholder: 'For example: Midnight Black' },
-    { key: 'ram', label: 'RAM', placeholder: 'For example: 8 GB' },
-    { key: 'rom', label: 'ROM (Storage)', placeholder: 'For example: 128 GB' }
-];
 
 function AddProduct() {
     const navigate = useNavigate();
@@ -38,6 +26,7 @@ function AddProduct() {
     const isEditMode = Boolean(productId);
     const [product, setProduct] = useState(initialProduct);
     const [categories, setCategories] = useState([]);
+    const [specificationValuesByCategory, setSpecificationValuesByCategory] = useState({});
     const [existingImages, setExistingImages] = useState([]);
     const [selectedImages, setSelectedImages] = useState([]);
     const [editingImageIndex, setEditingImageIndex] = useState(null);
@@ -91,10 +80,19 @@ function AddProduct() {
                         params: { admin_view: 'true' }
                     });
                     const existingProduct = productResponse.data;
+                    const categoryId = existingProduct.category?.id
+                        ? String(existingProduct.category.id)
+                        : (existingProduct.category ? String(existingProduct.category) : '');
+                    const categoryValues = {};
+                    (existingProduct.specification_history || []).forEach((historyItem) => {
+                        if (historyItem.category_id) {
+                            categoryValues[String(historyItem.category_id)] = historyItem.specifications || {};
+                        }
+                    });
+                    categoryValues[categoryId] = existingProduct.specifications || {};
+                    setSpecificationValuesByCategory(categoryValues);
                     setProduct({
-                        category: existingProduct.category?.id
-                            ? String(existingProduct.category.id)
-                            : (existingProduct.category ? String(existingProduct.category) : ''),
+                        category: categoryId,
                         name: existingProduct.name,
                         brand: existingProduct.brand,
                         model: existingProduct.model,
@@ -104,10 +102,7 @@ function AddProduct() {
                         condition: existingProduct.condition,
                         warranty: existingProduct.warranty || '',
                         status: existingProduct.status,
-                        specifications: {
-                            ...initialProduct.specifications,
-                            ...(existingProduct.specifications || {})
-                        }
+                        specifications: existingProduct.specifications || {}
                     });
                     if (Array.isArray(existingProduct.images)) {
                         setExistingImages(existingProduct.images);
@@ -130,22 +125,67 @@ function AddProduct() {
     }
 
     function updateSpecification(specKey, value) {
-        setProduct({
-            ...product,
-            specifications: {
-                ...product.specifications,
-                [specKey]: value
-            }
-        });
+        const specifications = {
+            ...product.specifications,
+            [specKey]: value
+        };
+        setProduct({ ...product, specifications });
+        setSpecificationValuesByCategory((current) => ({
+            ...current,
+            [product.category]: specifications
+        }));
     }
 
     function buildSpecificationsPayload() {
+        const specificationKeys = selectedSpecifications.length
+            ? selectedSpecifications.map((specification) => specification.slug)
+            : Object.keys(product.specifications || {});
         const filledSpecifications = Object.fromEntries(
-            Object.entries(product.specifications || {})
+            specificationKeys
+                .filter((key) => key in (product.specifications || {}))
+                .map((key) => [key, product.specifications[key]])
                 .map(([key, value]) => [key, typeof value === 'string' ? value.trim() : value])
                 .filter(([, value]) => value)
         );
         return Object.keys(filledSpecifications).length ? filledSpecifications : null;
+    }
+
+    const selectedCategory = categories.find(
+        (category) => String(category.id) === String(product.category)
+    );
+    const selectedSpecifications = (selectedCategory?.specifications || [])
+        .filter((specification) => specification.is_active)
+        .sort((first, second) => first.display_order - second.display_order);
+    const displayedSpecifications = selectedSpecifications.length
+        ? selectedSpecifications
+        : Object.keys(product.specifications || {}).map((slug) => {
+            const retiredSpecification = (selectedCategory?.specifications || [])
+                .find((specification) => specification.slug === slug);
+            return (retiredSpecification || selectedCategory?.specifications?.length)
+                ? {
+                    ...retiredSpecification,
+                    slug,
+                    name: retiredSpecification?.name || slug.replace(/_/g, ' '),
+                    field_type: retiredSpecification?.field_type || 'text',
+                    is_required: false,
+                    options: retiredSpecification?.options || [],
+                    is_retired: true
+                }
+                : {
+                    slug,
+                    name: slug.replace(/_/g, ' '),
+                    field_type: 'text',
+                    is_required: false,
+                    options: []
+                };
+        });
+
+    function handleCategoryChange(categoryId) {
+        setProduct({
+            ...product,
+            category: categoryId,
+            specifications: specificationValuesByCategory[categoryId] || {}
+        });
     }
 
     function handleImageSelection(event) {
@@ -371,7 +411,7 @@ function AddProduct() {
                     <h2>Product details</h2>
                     <div className="admin-form-grid">
                         <label>Product name<input required value={product.name} onChange={(event) => updateProduct('name', event.target.value)} /></label>
-                        <label>Category<select required value={product.category} onChange={(event) => updateProduct('category', event.target.value)} disabled={isLoading}><option value="">Select a category</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+                        <label>Category<select required value={product.category} onChange={(event) => handleCategoryChange(event.target.value)} disabled={isLoading}><option value="">Select a category</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
                         <label>Brand<input required value={product.brand} onChange={(event) => updateProduct('brand', event.target.value)} /></label>
                         <label>Model<input required value={product.model} onChange={(event) => updateProduct('model', event.target.value)} /></label>
                         <label>Price (₹)<input required min="0" step="0.01" type="number" value={product.price} onChange={(event) => updateProduct('price', event.target.value)} /></label>
@@ -380,10 +420,49 @@ function AddProduct() {
                         <label>Listing status<select value={product.status} onChange={(event) => updateProduct('status', event.target.value)}><option value="draft">Draft</option><option value="active">Active</option><option value="sold">Sold</option><option value="archived">Archived</option></select></label>
                         <label>Warranty <span>Optional</span><input value={product.warranty} placeholder="For example: 6 months" onChange={(event) => updateProduct('warranty', event.target.value)} /></label>
                         <label className="admin-form-full">Description<textarea required rows="5" placeholder="Describe its condition, what’s included, and any known issues." value={product.description} onChange={(event) => updateProduct('description', event.target.value)} /></label>
-                        {SPECIFICATION_FIELDS.map((specification) => (
-                            <label key={specification.key}>{specification.label} <span>Optional</span><input value={product.specifications[specification.key] || ''} placeholder={specification.placeholder} onChange={(event) => updateSpecification(specification.key, event.target.value)} /></label>
-                        ))}
                     </div>
+                </section>
+
+                <section className="admin-card">
+                    <h2>Dynamic specifications</h2>
+                    {!product.category && <p className="admin-helper-text">Select a category to see its specifications.</p>}
+                    {product.category && !displayedSpecifications.length && (
+                        <p className="admin-helper-text">No specifications are configured for this category.</p>
+                    )}
+                    {displayedSpecifications.length > 0 && (
+                        <div className="admin-form-grid">
+                            {displayedSpecifications.map((specification) => (
+                                <label key={specification.slug}>
+                                    {specification.name}
+                                    <span>{specification.is_retired
+                                        ? 'Retired; saved value preserved'
+                                        : specification.is_required ? 'Required' : 'Optional'}</span>
+                                    {specification.field_type === 'dropdown' ? (
+                                        <select
+                                            required={specification.is_required}
+                                            disabled={specification.is_retired}
+                                            value={product.specifications[specification.slug] || ''}
+                                            onChange={(event) => updateSpecification(specification.slug, event.target.value)}
+                                        >
+                                            <option value="">Select an option</option>
+                                            {(specification.options || []).map((option) => (
+                                                <option key={option} value={option}>{option}</option>
+                                            ))}
+                                        </select>
+                                    ) : (
+                                        <input
+                                            type={specification.field_type === 'number' ? 'number' : 'text'}
+                                            step={specification.field_type === 'number' ? 'any' : undefined}
+                                            required={specification.is_required}
+                                            disabled={specification.is_retired}
+                                            value={product.specifications[specification.slug] || ''}
+                                            onChange={(event) => updateSpecification(specification.slug, event.target.value)}
+                                        />
+                                    )}
+                                </label>
+                            ))}
+                        </div>
+                    )}
                 </section>
 
                 <section className="admin-card">
