@@ -223,7 +223,6 @@ function Home() {
                 {/* Left column */}
                 <div className="hero-content">
                     <div className="hero-badge">
-                        <span className="badge-dot" />
                         Single stock. Swift deals-Grab yours now.
                     </div>
 
@@ -262,33 +261,6 @@ function Home() {
                     <div className="hero-float-badge badge-value">
                         <span className="fbadge-icon">♻</span>
                         <span className="fbadge-text">Great<br />Value</span>
-                    </div>
-                </div>
-            </section>
-
-            {/* Trust bar */}
-            <section className="trust-bar">
-                <div className="trust-item">
-                    <span className="trust-icon">🚚</span>
-                    <div>
-                        <strong>Fast &amp; Safe Delivery</strong>
-                        <p>Across Kerala</p>
-                    </div>
-                </div>
-                <div className="trust-divider" />
-                <div className="trust-item">
-                    <span className="trust-icon">🛡</span>
-                    <div>
-                        <strong>Secure Payments</strong>
-                        <p>Shop with Confidence</p>
-                    </div>
-                </div>
-                <div className="trust-divider" />
-                <div className="trust-item">
-                    <span className="trust-icon">💬</span>
-                    <div>
-                        <strong>Dedicated Support</strong>
-                        <p>We're here to help</p>
                     </div>
                 </div>
             </section>

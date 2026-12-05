@@ -117,6 +117,7 @@ if database_url:
         'default': dj_database_url.parse(database_url, conn_max_age=600),
     }
 else:
+    db_sslmode = config('DB_SSLMODE', default='disable' if DEBUG else 'require')
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -125,9 +126,7 @@ else:
             'PASSWORD': config('DB_PASSWORD', default=''),
             'HOST': config('DB_HOST', default='localhost'),
             'PORT': config('DB_PORT', default='5432'),
-            'OPTIONS': {
-                'sslmode': 'require',
-            },
+            'OPTIONS': {'sslmode': db_sslmode},
         }
     }
 
